@@ -1,0 +1,307 @@
+/* 
+   GrowthPilot AI — Auth Pages Stylesheet
+   =======================================
+   Glassmorphism, animated backgrounds, custom input styling, particles.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(-45deg, #060b19, #0f172a, #1e1b4b, #090d16);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    color: #f8fafc;
+    position: relative;
+}
+
+/* ── Moving Gradient Animation ───────────────────────────────────── */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ── Floating Particles (CSS-only) ────────────────────────────────── */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    display: block;
+    background: rgba(99, 102, 241, 0.15);
+    border-radius: 50%;
+    bottom: -150px;
+    animation: floatUp 25s infinite linear;
+}
+
+.particle:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; animation-duration: 18s; }
+.particle:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+.particle:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-delay: 4s; }
+.particle:nth-child(4) { left: 50%; width: 15px; height: 15px; animation-delay: 0s; animation-duration: 14s; }
+.particle:nth-child(5) { left: 65%; width: 40px; height: 40px; animation-delay: 8s; animation-duration: 20s; }
+.particle:nth-child(6) { left: 80%; width: 70px; height: 70px; animation-delay: 12s; }
+.particle:nth-child(7) { left: 90%; width: 30px; height: 30px; animation-delay: 15s; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+        border-radius: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-1200px) rotate(720deg);
+        opacity: 0;
+        border-radius: 50%;
+    }
+}
+
+/* ── Auth Card Glassmorphism ──────────────────────────────────────── */
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    z-index: 10;
+}
+
+.auth-card {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.auth-card:hover {
+    border-color: rgba(99, 102, 241, 0.25);
+}
+
+.auth-logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-tagline {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ── Custom Form Inputs ────────────────────────────────────────────── */
+.form-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-wrapper i {
+    position: absolute;
+    left: 16px;
+    color: #64748b;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #f8fafc;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(15, 23, 42, 0.7);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.auth-input:focus + i {
+    color: #818cf8;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    left: auto !important;
+    cursor: pointer;
+    color: #64748b;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #cbd5e1;
+}
+
+/* ── Password Strength Bar ────────────────────────────────────────── */
+.password-strength-container {
+    margin-top: 8px;
+    display: flex;
+    gap: 4px;
+}
+
+.strength-bar {
+    height: 4px;
+    flex-grow: 1;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.strength-weak { background: #ef4444; }
+.strength-medium { background: #f59e0b; }
+.strength-strong { background: #10b981; }
+
+/* ── Custom Checkbox ───────────────────────────────────────────────── */
+.custom-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.custom-control input {
+    display: none;
+}
+
+.custom-checkbox-indicator {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.custom-control input:checked + .custom-checkbox-indicator {
+    background: #6366f1;
+    border-color: #6366f1;
+}
+
+.custom-control input:checked + .custom-checkbox-indicator::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #ffffff;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.auth-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Alert Styling ─────────────────────────────────────────────────── */
+.auth-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.auth-alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.auth-alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #a7f3d0;
+}
+
+/* ── Typography & Links ────────────────────────────────────────────── */
+.auth-link {
+    color: #818cf8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+    color: #a5b4fc;
+    text-decoration: underline;
+}
+
+.auth-footer-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #94a3b8;
+}
